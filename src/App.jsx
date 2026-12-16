@@ -101,8 +101,6 @@ export default function App() {
     if (p !== 'ios') setTab(p)
   }, [])
 
-  const heroId = platform === 'ios' ? 'windows' : platform
-
   return (
     <>
       <header className="top">
@@ -128,9 +126,12 @@ export default function App() {
               collect naira, and be the last one standing. Then take down Lord Sapa himself.
             </p>
             <div className="hero__cta">
-              <DownloadButton id={heroId} big />
+              <div className="hero__btns">
+                <DownloadButton id="windows" big />
+                <DownloadButton id="mac" big />
+              </div>
               {platform === 'ios' && <p className="hero__hint">Not on iPhone yet. Grab it on a computer.</p>}
-              <a className="link" href="#download">Other platforms and install help</a>
+              <a className="link" href="#download">Android and install help</a>
             </div>
           </div>
           <div className="hero__art">
